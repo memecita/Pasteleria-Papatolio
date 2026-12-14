@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastelería Papatolio | Berazategui, Buenos Aires</title>
+<meta name="description" content="Pastelería artesanal en Berazategui: tortas, tartas, cheesecakes, budines y alfajores. Armá tu pedido online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('papatolio-tema');if(t?t==='oscuro':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('oscuro')}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="cab">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><strong>Papatolio</strong><span>Pastelería</span></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#promociones">Promociones</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#como-pedir">Cómo pedir</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><button type="button" id="btn-tema">Modo oscuro</button></li>
+      </ul>
+    </nav>
+    <button class="btn-pedido" type="button" id="abrir-pedido" aria-controls="pedido">Mi pedido <span id="contador">0</span></button>
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i></button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-texto">
+      <h1>Pastelería artesanal en Berazategui</h1>
+      <p>Tortas, tartas, cheesecakes, budines y alfajores hechos en casa, con ingredientes frescos.</p>
+      <div class="acciones">
+        <a class="boton" href="#productos">Ver productos</a>
+        <a class="boton sec" href="#promociones">Ver promociones</a>
+      </div>
+    </div>
+    <img src="torta.jfif" alt="Torta de dos pisos con crema y frutillas, decorada con velitas">
+  </section>
+
+  <section class="sec" id="promociones">
+    <div class="wrap">
+      <div class="sec-cab"><h2>Promociones</h2></div>
+      <div class="promos">
+        <img src="promo.jfif" alt="Promociones: budines con chips de chocolate 2x1, porción de tarta de frutilla y otra de cheesecake de frutos rojos 2x1, y promo de seis tartas" loading="lazy">
+        <dl class="lista-promos">
+          <div><dt>2x1</dt><dd>Budines con chips de chocolate</dd></div>
+          <div><dt>2x1</dt><dd>Porción de tarta de frutilla y otra de cheesecake de frutos rojos</dd></div>
+          <div><dt>6 x 3</dt><dd>Promo en tartas</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="productos">
+    <div class="wrap">
+      <div class="sec-cab"><h2>Productos</h2><p>Elegí lo que quieras y armá tu pedido. Lo enviás por WhatsApp para coordinar la entrega.</p></div>
+      <div class="productos" id="productos-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="como-pedir">
+    <div class="wrap">
+      <div class="sec-cab"><h2>Cómo hacer tu pedido</h2></div>
+      <ol class="pasos">
+        <li><h3>Elegí tus productos</h3><p>Agregá al pedido lo que quieras desde la sección Productos.</p></li>
+        <li><h3>Revisá y pagá</h3><p>Controlá las cantidades y pagá por transferencia al alias que figura en el pedido.</p></li>
+        <li><h3>Enviá el pedido</h3><p>Mandanos el pedido por WhatsApp y coordinamos la entrega.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt" id="nosotros">
+    <div class="wrap nosotros">
+      <h2>Hecho en casa, en Berazategui</h2>
+      <div class="texto">
+        <p>Papatolio es una pastelería artesanal de Berazategui. Cada receta se elabora en casa, con ingredientes frescos y mucho cuidado en los detalles.</p>
+        <p>Trabajamos tortas, tartas, cheesecakes, budines y alfajores para cumpleaños, reuniones y cualquier ocasión en la que haga falta algo dulce.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacto">
+    <div class="wrap contacto">
+      <div>
+        <h2>Contacto</h2>
+        <p>Escribinos por WhatsApp o Instagram para consultas, encargos y pedidos especiales. Estamos en Berazategui, Buenos Aires.</p>
+      </div>
+      <div class="acciones">
+        <a class="boton wsp" id="link-wsp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="boton" data-ig="Instagram " href="https://instagram.com/aangelweb" target="_blank" rel="noopener">Instagram @aangelweb</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Pastelería Papatolio. Todos los derechos reservados.</p>
+    <p>Berazategui, Buenos Aires &mdash; <a data-ig="" href="https://instagram.com/aangelweb" target="_blank" rel="noopener">@aangelweb</a></p>
+  </div>
+</footer>
+
+<div class="velo" id="velo" hidden></div>
+<aside class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pedido-titulo" aria-hidden="true">
+  <div class="pedido-cab">
+    <h2 id="pedido-titulo">Tu pedido</h2>
+    <button class="cerrar" type="button" id="cerrar-pedido" aria-label="Cerrar pedido">&times;</button>
+  </div>
+  <div class="pedido-cuerpo">
+    <div class="recibo">
+      <p class="recibo-vacio" id="pedido-vacio">Todavía no agregaste productos.</p>
+      <ul id="lista-pedido"></ul>
+      <p class="recibo-total">Total <strong id="pedido-total">$0</strong></p>
+    </div>
+
+    <div class="panel-pago" id="panel-transferencia">
+      <h3>Pago por transferencia</h3>
+      <p>Transferí desde tu banco o billetera virtual a este alias:</p>
+      <div class="alias"><strong id="alias">-</strong><button type="button" id="copiar-alias">Copiar alias</button></div>
+      <p>Titular: <strong id="titular">-</strong></p>
+      <p class="aviso">El pedido se confirma una vez acreditada la transferencia.</p>
+    </div>
+
+    <div class="campo"><label for="pedido-nombre">Tu nombre (opcional)</label><input id="pedido-nombre" type="text" autocomplete="name"></div>
+    <div class="campo"><label for="pedido-nota">Aclaraciones (opcional)</label><textarea id="pedido-nota" rows="2" placeholder="Fecha de entrega, dedicatoria, alergias"></textarea></div>
+  </div>
+  <div class="pedido-pie">
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <p class="wsp-texto" id="wsp-texto">Comunicate con nosotros por WhatsApp</p>
+    <a class="boton wsp" id="enviar-wsp" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
+    <button class="boton sec" type="button" id="copiar-resumen">Copiar resumen del pedido</button>
+    <div class="links"><button type="button" id="seguir">Seguir comprando</button><button type="button" id="vaciar">Vaciar pedido</button></div>
+  </div>
+</aside>
+
+<script src="PAGINAPRO.js"></script>
+</body>
+</html>
